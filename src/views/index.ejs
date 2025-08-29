@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>News - Public</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <h1>News</h1>
+  <ul>
+    <% if (items.length === 0) { %>
+      <li>No news yet.</li>
+    <% } %>
+    <% items.forEach(n => { %>
+      <li>
+        <h3><%= n.title %></h3>
+        <small><%= n.createdAtText %></small>
+        <p><%= n.content %></p>
+      </li>
+    <% }) %>
+  </ul>
+  <p><a href="/backend">Go to Backend</a></p>
+  <p><a href="/api/news" target="_blank">View JSON API</a></p>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= typeof appName !== 'undefined' ? appName : 'Sign in' %></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <!-- App CSS -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+          <header class="text-center mb-4">
+            <h1 class="h4 fw-semibold mb-1">
+              <%= typeof appName !== 'undefined' ? appName : 'Web Application'
+              %>
+            </h1>
+            <p class="text-muted mb-0">Sign in to continue</p>
+          </header>
+
+          <div class="card border rounded-3 shadow-0">
+            <div class="card-body p-4 p-md-5">
+              <!-- Google Button -->
+              <div class="d-grid mb-3">
+                <button
+                  id="googleBtn"
+                  class="btn btn-outline-secondary btn-google"
+                >
+                  <span class="g-icon" aria-hidden="true">
+                    <!-- Google SVG -->
+                    <svg width="18" height="18" viewBox="0 0 48 48">
+                      <path
+                        fill="#FFC107"
+                        d="M43.6 20.5H42V20H24v8h11.3C33.6 31.9 29.3 35 24 35c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.8 5.2 29.7 3 24 3 12.9 3 4 11.9 4 23s8.9 20 20 20 19-9 19-20c0-1.4-.1-2.4-.4-3.5z"
+                      />
+                      <path
+                        fill="#FF3D00"
+                        d="M6.3 14.7l6.6 4.8C14.7 16.2 18.9 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.8 5.2 29.7 3 24 3 16.1 3 9.4 7.6 6.3 14.7z"
+                      />
+                      <path
+                        fill="#4CAF50"
+                        d="M24 43c5.2 0 10-2 13.5-5.3l-6.2-4.9C29.2 34.2 26.8 35 24 35c-5.2 0-9.6-3.3-11.2-7.9l-6.6 5C9.4 39.9 16.1 43 24 43z"
+                      />
+                      <path
+                        fill="#1976D2"
+                        d="M43.6 20.5H42V20H24v8h11.3c-1 3.1-3.3 5.6-6 7.1l.1.1 6.2 4.9c-.4.4 8.4-4.9 8.4-15.1 0-1.4-.1-2.4-.4-3.5z"
+                      />
+                    </svg>
+                  </span>
+                  Continue with Google
+                </button>
+              </div>
+
+              <div class="divider text-center my-3">
+                <span class="bg-white px-3 text-muted">or</span>
+              </div>
+
+              <!-- Email/Password Form -->
+              <form id="emailForm" class="needs-validation" novalidate>
+                <div class="form-floating mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    placeholder="name@example.com"
+                    required
+                  />
+                  <label for="email">Email</label>
+                  <div class="invalid-feedback">
+                    Please enter a valid email.
+                  </div>
+                </div>
+
+                <div class="form-floating mb-2 position-relative">
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    placeholder="Password"
+                    required
+                    minlength="6"
+                  />
+                  <label for="password">Password</label>
+                  <button
+                    class="btn btn-link position-absolute top-50 end-0 translate-middle-y me-2 small toggle-pass"
+                    type="button"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                  <div class="invalid-feedback">
+                    Password must be at least 6 characters.
+                  </div>
+                </div>
+
+                <div
+                  class="d-flex align-items-center justify-content-between mb-3"
+                >
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="remember"
+                    />
+                    <label class="form-check-label" for="remember"
+                      >Remember me</label
+                    >
+                  </div>
+                  <a href="#" class="small text-decoration-none"
+                    >Forgot password?</a
+                  >
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary">
+                    Sign in with Email
+                  </button>
+                </div>
+
+                <p class="text-muted small mt-3 mb-0">
+                  First time? The form will create an account automatically.
+                </p>
+              </form>
+
+              <p id="msg" class="text-muted small mt-3 mb-0">
+                <%= typeof msg !== 'undefined' ? msg : '' %>
+              </p>
+            </div>
+          </div>
+
+          <p class="text-center text-muted small mt-3">
+            By continuing you agree to our
+            <a href="#" class="text-decoration-underline">Terms</a> and
+            <a href="#" class="text-decoration-underline">Privacy</a>.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bootstrap Bundle (with Popper) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-pPR9Q1r9Q1u8d7Z4mH1bQG3lJp7w7Yz4g1dQ7J0QG8dE3kz3lK3l"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Minimal UX helpers (optional) -->
+    <script>
+      // Client-side validation
+      (function () {
+        const form = document.getElementById("emailForm");
+        form.addEventListener(
+          "submit",
+          function (e) {
+            if (!form.checkValidity()) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            form.classList.add("was-validated");
+          },
+          false
+        );
+      })();
+
+      // Toggle show/hide password
+      (function () {
+        const btn = document.querySelector(".toggle-pass");
+        const input = document.getElementById("password");
+        if (btn && input) {
+          btn.addEventListener("click", () => {
+            const vis = input.getAttribute("type") === "text";
+            input.setAttribute("type", vis ? "password" : "text");
+            btn.textContent = vis ? "Show" : "Hide";
+          });
+        }
+      })();
+    </script>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+      // TODO: ใส่ค่าจริงของโปรเจกต์คุณ
+      const firebaseConfig = {
+        apiKey: "AIzaSyBAKRrlQYSTlT8btktcJ5xe9RtrPZZXGWI",
+        authDomain: "daydevxr.firebaseapp.com",
+        projectId: "daydevxr",
+        storageBucket: "daydevxr.firebasestorage.app",
+        messagingSenderId: "932816216604",
+        appId: "1:932816216604:web:8bd156fe792669380a75d9",
+        measurementId: "G-V3D9FPTKPK",
+      };
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+
+      async function setPersistenceByRemember(remember) {
+        const mode = remember
+          ? firebase.auth.Auth.Persistence.LOCAL
+          : firebase.auth.Auth.Persistence.SESSION;
+        await auth.setPersistence(mode);
+      }
+
+      // ---- Google Sign-in ----
+      document
+        .getElementById("googleBtn")
+        ?.addEventListener("click", async () => {
+          try {
+            const remember =
+              document.getElementById("remember")?.checked || false;
+            await setPersistenceByRemember(remember);
+
+            const provider = new firebase.auth.GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: "select_account" });
+
+            const result = await auth.signInWithPopup(provider);
+            const idToken = await result.user.getIdToken();
+
+            const r = await fetch("/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ idToken }),
+            });
+            const data = await r.json();
+            if (data.ok) {
+              location.href = data.redirect || "/backend";
+            } else {
+              document.getElementById("msg").textContent =
+                data.error || "Sign-in failed";
+            }
+          } catch (err) {
+            document.getElementById("msg").textContent =
+              err.message || "Google sign-in error";
+          }
+        });
+
+      // ---- Email/Password ----
+      document
+        .getElementById("emailForm")
+        ?.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = document.getElementById("email")?.value.trim();
+          const password = document.getElementById("password")?.value;
+
+          try {
+            const remember =
+              document.getElementById("remember")?.checked || false;
+            await setPersistenceByRemember(remember);
+
+            // ลอง sign-in ก่อน
+            let userCredential;
+            try {
+              userCredential = await auth.signInWithEmailAndPassword(
+                email,
+                password
+              );
+            } catch (err) {
+              // ถ้าไม่พบผู้ใช้ -> สมัครใหม่ (ตามที่ต้องการ)
+              if (err.code === "auth/user-not-found") {
+                userCredential = await auth.createUserWithEmailAndPassword(
+                  email,
+                  password
+                );
+              } else {
+                throw err;
+              }
+            }
+
+            const idToken = await userCredential.user.getIdToken();
+            const r = await fetch("/auth/email", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ idToken }),
+            });
+            const data = await r.json();
+            if (data.ok) {
+              location.href = data.redirect || "/backend";
+            } else {
+              document.getElementById("msg").textContent =
+                data.error || "Sign-in failed";
+            }
+          } catch (err) {
+            document.getElementById("msg").textContent =
+              err.message || "Email sign-in error";
+          }
+        });
+    </script>
+  </body>
+</html>

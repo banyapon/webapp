@@ -1,0 +1,62 @@
+/* Layout & Background */
+:root{
+  --card-radius: 1.25rem;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* Backend */
+:root { --radius: .5rem; }
+
+.card {
+  border-radius: var(--radius);
+}
+
+/* ปุ่ม Google: จัดไอคอนให้อยู่ชิดซ้ายแบบสวย ๆ */
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.btn-google .g-icon {
+  display: inline-flex;
+  line-height: 0;
+}
+
+/* เส้นคั่นแบบเรียบ ๆ */
+.divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--bs-border-color);
+}
+
+/* ฟอร์มลอยตัวโค้งนิด ๆ */
+.form-floating > .form-control {
+  border-radius: var(--radius);
+}
+
+.toggle-pass {
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+.table-topic{
+  width: 70% !important;
+  flex-grow:7;
+}
+
+.table-option{
+  width: 30% !important;
+  flex-grow:3;
+}
